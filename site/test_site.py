@@ -3,6 +3,8 @@ import json
 import re
 import unittest
 from html.parser import HTMLParser
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import build
@@ -112,6 +114,13 @@ class Selection(unittest.TestCase):
 
 
 class HTML(unittest.TestCase):
+    def test_windows_and_linux_outputs_match(self):
+        with TemporaryDirectory() as temp:
+            source = Path(temp) / "source.css"
+            source.write_bytes(b"a {}\r\n")
+            build.copy_static(source, Path(temp) / "out.css")
+            self.assertEqual((Path(temp) / "out.css").read_bytes(), b"a {}\n")
+
     def test_static_links_schema_and_screen_assets(self):
         current = releases.parse(fixture())
         html = build.render(current, [], "test_verification-key")

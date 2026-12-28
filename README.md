@@ -4,7 +4,7 @@
 
 **FTB Evolution 2 1.13.2** · **Evolution 2 UA 0.3.24** · Minecraft 26.1.2 · NeoForge 26.1.2.130
 
-[**Завантажити 0.3.24 для модпаку 1.13.2**](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.24) · [Посібник зі встановлення](docs/INSTALL_UK.md) · [Повідомити про проблему](https://github.com/chmuk1ch/FTB-Evolution-2-UA/issues/new?template=bug_report.yml)
+[**Сайт і завантаження в один клік**](https://chmuk1ch.github.io/FTB-Evolution-2-UA/) · [Випуск 0.3.24 для модпаку 1.13.2](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.24) · [Посібник зі встановлення](docs/INSTALL_UK.md) · [Повідомити про помилку](https://github.com/chmuk1ch/FTB-Evolution-2-UA/issues/new?template=bug_report.yml)
 
 Для **1.13.0** — [Evolution 2 UA 0.3.19](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.19). Для **1.12.0** — [Evolution 2 UA 0.3.18](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.18). [Усі випуски](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases).
 

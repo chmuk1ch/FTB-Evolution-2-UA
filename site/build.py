@@ -125,6 +125,14 @@ def verify_download(current):
         raise ValueError("Public JAR does not match the selected release")
 
 
+def copy_static(source, target):
+    # Produce identical assets and build IDs from Windows and Linux checkouts.
+    if Path(source).suffix in {".js", ".css", ".svg", ".txt"}:
+        Path(target).write_bytes(Path(source).read_bytes().replace(b"\r\n", b"\n"))
+        return target
+    return shutil.copyfile(source, target)
+
+
 def build(current, older):
     html = render(current, older, os.getenv("GOOGLE_SITE_VERIFICATION", ""))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -134,8 +142,8 @@ def build(current, older):
     for name in ("evolution-2-ua-banner.webp", "social-preview.jpg"):
         shutil.copyfile(ASSETS / name, OUTPUT / name)
     for name in ("site.css", "gallery.js"):
-        shutil.copyfile(ROOT / name, OUTPUT / name)
-    shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True)
+        copy_static(ROOT / name, OUTPUT / name)
+    shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True, copy_function=copy_static)
     for name, content in (("index.html", html), ("sitemap.xml", sitemap)):
         (OUTPUT / name).write_text(content, encoding="utf-8", newline="\n")
     fingerprint = hashlib.sha256()
@@ -143,7 +151,7 @@ def build(current, older):
         if file.is_file() and file.name != "build-id.txt":
             fingerprint.update(file.relative_to(OUTPUT).as_posix().encode())
             fingerprint.update(hashlib.sha256(file.read_bytes()).digest())
-    (OUTPUT / "build-id.txt").write_text(fingerprint.hexdigest() + "\n", encoding="ascii")
+    (OUTPUT / "build-id.txt").write_text(fingerprint.hexdigest() + "\n", encoding="ascii", newline="\n")
 
 
 if __name__ == "__main__":
