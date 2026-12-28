@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title</title>
+  <meta name="description" content="$description">
+  <meta name="theme-color" content="#12181f">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  $verification
+  <link rel="canonical" href="$canonical">
+  <link rel="icon" href="assets/sunflower.svg" type="image/svg+xml">
+  <link rel="sitemap" href="sitemap.xml" type="application/xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Evolution 2 UA">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="$title">
+  <meta property="og:description" content="$description">
+  <meta property="og:url" content="$canonical">
+  <meta property="og:image" content="${canonical}social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Evolution 2 UA. Гравець запускає реактор серед соняшників">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="$title">
+  <meta name="twitter:description" content="$description">
+  <meta name="twitter:image" content="${canonical}social-preview.jpg">
+  <meta name="twitter:image:alt" content="Гравець, реактор та поле соняшників під написом Evolution 2 UA">
+  <link rel="preload" href="assets/fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="application/ld+json">$structured</script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#download">До завантаження</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="assets/sunflower.svg" width="36" height="36" alt="">Evolution 2 <span>UA</span></a>
+      <nav aria-label="Проєкт на GitHub">
+        <a class="report" href="$report" aria-label="Повідомити про помилку на GitHub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#bug"></use></svg><span>Повідомити про помилку</span></a>
+        <a class="repo" href="$github" aria-label="GitHub"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mark-github"></use></svg><span>GitHub</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="feature" aria-labelledby="name">
+      <img class="banner" src="evolution-2-ua-banner.webp" width="1024" height="576" fetchpriority="high"
+           srcset="assets/banner-720.webp 720w, evolution-2-ua-banner.webp 1024w"
+           sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 940px) min(730px, 100vw - 40px), 730px"
+           alt="Evolution 2 UA. Гравець у вишиванці біля реактора на соняшниковому полі">
+      <div class="panel">
+        <h1 id="name">FTB Evolution 2 <span>українською</span></h1>
+        <p>Переклад квестів, книг, меню, підказок і назв предметів для Minecraft Java Edition.</p>
+        <dl class="facts">
+          <div><dt>Версія модпаку</dt><dd>FTB Evolution 2 <strong>$pack</strong></dd></div>
+          <div><dt>Minecraft</dt><dd>Java Edition $minecraft</dd></div>
+          <div><dt>Українізатор</dt><dd>Evolution 2 UA $version</dd></div>
+          <div><dt>Оновлено</dt><dd><time datetime="$date">$updated</time></dd></div>
+        </dl>
+        <a class="download" id="download" href="$jar" download>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"></use></svg>
+          Завантажити українізатор
+        </a>
+        <div class="under">
+          $downloads
+          <span>.jar · $size МБ</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="shots" aria-labelledby="screens">
+      <h2 id="screens"><img alt="" src="assets/camera.svg" width="28" height="28">Скріншоти з гри</h2>
+      <div class="strip">$screenshots</div>
+    </section>
+
+    <div class="columns">
+      <section aria-labelledby="install">
+        <h2 id="install"><img alt="" src="assets/book.svg" width="28" height="28">Як встановити</h2>
+        <ol class="steps">
+          <li>Звір версію <a href="https://www.feed-the-beast.com/modpacks/135-ftb-evolution-2">FTB Evolution 2</a> у лаунчері з версією на сайті. Закрий гру.</li>
+          <li>Відкрий папку <code>mods</code> модпаку. Якщо в ній уже є українізатор, перенеси старий файл в іншу папку.</li>
+          <li>Поклади завантажений файл <code>.jar</code> у <code>mods</code> і запусти гру.</li>
+          <li>Відкрий <b>Options → Language</b>, вибери <b>Українська (Україна)</b> й натисни <b>Done</b>.</li>
+        </ol>
+        <details class="launchers">
+          <summary>Інструкції для лаунчерів <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg></summary>
+          <details><summary>Prism Launcher</summary>
+            <p>Вибери FTB Evolution 2 і натисни <b>Edit → Mods → Add File</b>. Вибери JAR і перевір, чи є позначка біля Evolution 2 UA.</p></details>
+          <details><summary>FTB App</summary>
+            <p>Біля <b>Play</b> відкрий <b>⋮ → Open → Mods Folder</b>. Скопіюй JAR у цю папку.</p></details>
+          <details><summary>CurseForge App</summary>
+            <p>Зайди в <b>Minecraft → My Modpacks → FTB Evolution 2</b>. Вибери <b>⋯ → Open Folder</b>, перейди в <code>mods</code> і додай JAR.</p></details>
+          <details><summary>Modrinth App</summary>
+            <p>Якщо модпак уже є в бібліотеці, відкрий його профіль і вибери <b>⋯ → Open folder</b>. Скопіюй JAR у <code>mods</code>.</p></details>
+          <a href="$guide#вибери-свій-лаунчер">Інші лаунчери й докладний посібник</a>
+        </details>
+      </section>
+
+      <section aria-labelledby="news">
+        <h2 id="news"><img alt="" src="assets/scroll.svg" width="28" height="28">Що нового</h2>
+        <div class="byline"><a href="$release">Evolution 2 UA $version</a><span>FTB Evolution 2 $pack</span></div>
+        <ul class="changes">$changes</ul>
+        $history
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Evolution 2 UA — неофіційний українізатор модпаку FTB Evolution 2.<br>Проєкт не пов’язаний із Feed The Beast, Mojang Studios чи Microsoft.</p>
+      <div class="links"><a href="$github">GitHub</a><a href="$report">Повідомити про помилку</a></div>
+    </div>
+  </footer>
+
+  <dialog aria-labelledby="caption">
+    <div class="tools">
+      <span id="position"></span>
+      <button class="zoom" type="button" aria-label="Показати весь кадр"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#screen-normal"></use></svg></button>
+      <button class="close" type="button" aria-label="Закрити" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
+    </div>
+    <div class="frame"><img alt=""></div>
+    <div class="controls">
+      <button class="prev" type="button" aria-label="Попередній знімок"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg></button>
+      <span id="caption" aria-live="polite"></span>
+      <button class="next" type="button" aria-label="Наступний знімок"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>

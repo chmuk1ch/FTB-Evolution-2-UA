@@ -1,62 +1,33 @@
-name: Повідомити про проблему
-description: Англійський текст, одруківка, різні назви, обрізаний підпис або проблема запуску.
+name: Повідомити про помилку
+description: Додай знімок екрана, коротко опиши проблему й укажи версію українізатора.
 title: "[Помилка] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Вкажи версії й опиши, де видно проблему. Повідомлення публічні. Перед додаванням знімка чи уривка журналу приховай імена, адреси серверів і приватні шляхи.
-
-  - type: dropdown
-    id: category
-    attributes:
-      label: Тип проблеми
-      options:
-        - Неперекладений англійський текст
-        - Одруківка, суржик або невдалий переклад
-        - Різна назва одного предмета (квест / JEI / книга / інвентар)
-        - Текст обрізано або замість підстановки видно %s
-        - Гра вилітає або не запускається
-        - Не вдається встановити або оновити українізатор
-        - Інша проблема
-    validations:
-      required: true
-
-  - type: input
-    id: modpack_version
-    attributes:
-      label: Версія FTB Evolution 2
-      placeholder: Номер версії у твоєму лаунчері
-    validations:
-      required: true
-
+        Заявка буде публічною. Приховай імена, повідомлення чату, адреси серверів і особисті шляхи до файлів.
   - type: input
     id: mod_version
     attributes:
       label: Версія Evolution 2 UA
-      description: Версію видно в меню Mods або в назві файла українізатора.
-      placeholder: Номер версії з меню Mods або з назви файла
+      description: Знайдеш її в меню «Моди» або в назві завантаженого JAR.
+      placeholder: Номер версії українізатора
     validations:
       required: true
-
-  - type: input
-    id: location
-    attributes:
-      label: Де видно проблему?
-      description: Вкажи назву мода, квесту, сторінки або екрана. Якщо гра не запускається, вкажи лаунчер.
-      placeholder: Наприклад, заголовок у книзі Just Dire Things
-    validations:
-      required: true
-
   - type: textarea
     id: details
     attributes:
-      label: Що сталося?
-      description: Опиши, що ти зробив і що побачив. Якщо гра не запускається, додай короткий уривок помилки. Сюди можна перетягнути знімок екрана.
-      placeholder: |
-        Що зробив
-        Що побачив
-        Чого очікував
+      label: Короткий опис
+      description: Де й що пішло не так? Якщо гра не запускається, додай назву лаунчера та версію модпаку.
+      placeholder: Наприклад, у завданні «На запах меду» останній рядок виходить за межі вікна.
     validations:
       required: true
+  - type: upload
+    id: screenshot
+    attributes:
+      label: Знімок екрана
+      description: Перетягни знімок або вибери файл до 10 МБ. У Minecraft знімок можна зробити клавішею F2.
+    validations:
+      accept: ".png,.jpg,.jpeg,.webp"
+      required: false

@@ -1,0 +1,158 @@
+"""Build the project Pages directory with Python 3.11+ and no dependencies."""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+from html import escape
+from pathlib import Path
+from string import Template
+from urllib.request import urlopen
+
+from releases import GITHUB, URL, fetch, select
+
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT.parent / "docs" / "assets"
+OUTPUT = ROOT / "_site"
+REPORT = GITHUB + "/issues/new?template=bug_report.yml"
+TITLE = "FTB Evolution 2 українською — завантажити українізатор | Evolution 2 UA"
+
+# The last column controls the viewport, keeping the full frame available in the viewer.
+SCREENS = (
+    ("guide", "Початок пригоди", "Підказка персонажа про портал і стрибок із піраміди", 1.64, 1.93),
+    ("welcome", "Книга завдань", "Вступ до FTB Evolution 2 із завданнями та винагородами", 3.2, 4.8),
+    ("board", "Прогрес команди", "Табло «Очікування команди» у стартовій піраміді", 1.54, 2.25),
+    ("honey", "На запах меду", "Завдання про перлину Енду та подорож у Бджолиний вимір", 3.75, 4.8),
+    ("machine", "Цифрова коптильня", "Панель цифрової коптильні та інвентар гравця", 3.4, 5.25),
+    ("nautec", "Ласкаво просимо до NauTec", "Сторінка про підводні руїни NauTec і водний каталізатор", 3.85, 4.8),
+)
+
+
+def icon(name):
+    return f'<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{name}"></use></svg>'
+
+
+def gallery():
+    return "\n".join(
+        f'<a href="assets/screens/{slug}.webp" data-caption="{escape(caption)}" '
+        f'style="--zoom:{zoom}" data-reading="{reading}" aria-label="Збільшити знімок «{escape(caption)}»">'
+        f'<img src="assets/screens/{slug}-sm.webp" alt="{escape(alt)}" '
+        f'width="2560" height="1369" fetchpriority="low" loading="lazy" decoding="async">'
+        f'{icon("screen-full")}</a>'
+        for slug, caption, alt, zoom, reading in SCREENS
+    )
+
+
+def downloads(current, older):
+    # One option per pack. A withdrawn build can only link to its warning.
+    packs = {current.pack}
+    rows = []
+    for release in older:
+        if release.pack in packs:
+            continue
+        packs.add(release.pack)
+        if release.warning:
+            action = f'<a href="{release.page}">Застереження {icon("arrow-up-right")}</a>'
+            warning = f'<small>{escape(release.changes[0])}</small>'
+        else:
+            action = (f'<a href="{release.jar}" aria-label="Завантажити {release.version} .jar '
+                      f'для модпаку {release.pack}">{icon("download")} {release.version} .jar</a>')
+            warning = ""
+        rows.append(f'<li><strong>FTB Evolution 2 {release.pack}</strong>{action}{warning}</li>')
+    if not rows:
+        return ""
+    return ('<details class="versions"><summary>Інші версії ' + icon("chevron-down")
+            + '</summary><ul>' + "".join(rows) + '</ul></details>')
+
+
+def history(older):
+    rows = []
+    for r in older:
+        text = escape(r.changes[0]) if r.changes else ""
+        if r.warning:
+            text = '<strong>Застереження.</strong> ' + text
+        rows.append(f'<li><a href="{r.page}">{r.version} · FTB Evolution 2 {r.pack}</a>'
+                    f'<time datetime="{r.date}">{r.published:%d.%m.%Y}</time><p>{text}</p></li>')
+    if not rows:
+        return ""
+    return ('<details class="history"><summary>Історія оновлень ' + icon("chevron-down")
+            + '</summary><ol>' + "".join(rows) + '</ol></details>')
+
+
+def render(current, older, verification=""):
+    if verification and not re.fullmatch("[A-Za-z0-9_-]{1,256}", verification):
+        raise ValueError("Provide only the Google HTML tag content value")
+    verify = f'<meta name="google-site-verification" content="{verification}">' if verification else ""
+    description = (f"Завантаж Evolution 2 UA {current.version} для FTB Evolution 2 {current.pack} "
+                   f"на Minecraft Java {current.minecraft}. Український переклад квестів, книг і меню. "
+                   "Інструкції для лаунчерів і скріншоти з гри.")
+    schema = {
+        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "name": "Evolution 2 UA", "alternateName": "FTB Evolution 2 Ukrainian translation",
+        "url": URL, "image": URL + "social-preview.jpg", "description": description,
+        "softwareVersion": current.version, "applicationCategory": "GameApplication",
+        "softwareRequirements": (f"FTB Evolution 2 {current.pack}, Minecraft Java Edition "
+                                 f"{current.minecraft}, NeoForge {current.loader}"),
+        "inLanguage": "uk",
+        "downloadUrl": current.jar, "fileSize": f"{current.size} bytes",
+        "datePublished": current.date, "releaseNotes": current.page,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UAH"},
+    }
+    changes = "".join(f"<li>{escape(line)}</li>" for line in current.changes)
+    if not changes:
+        changes = f'<li><a href="{current.page}">Опис випуску на GitHub</a></li>'
+    return Template((ROOT / "index.html").read_text(encoding="utf-8")).substitute(
+        canonical=URL, title=TITLE, description=description, verification=verify,
+        structured=json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
+        github=GITHUB, report=REPORT, guide=GITHUB + "/blob/main/docs/INSTALL_UK.md",
+        release=current.page, version=current.version, pack=current.pack, minecraft=current.minecraft,
+        loader=current.loader, jar=current.jar, size=f"{current.size / 1_000_000:.2f}".replace(".", ","),
+        date=current.date, updated=f"{current.published:%d.%m.%Y}", downloads=downloads(current, older),
+        changes=changes, history=history(older), screenshots=gallery(),
+    )
+
+
+def verify_download(current):
+    # No authorization header on the download. Verify the same URL a visitor receives.
+    sha = hashlib.sha256()
+    size = 0
+    with urlopen(current.jar, timeout=60) as stream:
+        while block := stream.read(128 * 1024):
+            size += len(block)
+            sha.update(block)
+    if size != current.size or sha.hexdigest() != current.digest:
+        raise ValueError("Public JAR does not match the selected release")
+
+
+def build(current, older):
+    html = render(current, older, os.getenv("GOOGLE_SITE_VERIFICATION", ""))
+    sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+               f'  <url><loc>{URL}</loc></url>\n</urlset>\n')
+    OUTPUT.mkdir(exist_ok=True)
+    for name in ("evolution-2-ua-banner.webp", "social-preview.jpg"):
+        shutil.copyfile(ASSETS / name, OUTPUT / name)
+    for name in ("site.css", "gallery.js"):
+        shutil.copyfile(ROOT / name, OUTPUT / name)
+    shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True)
+    for name, content in (("index.html", html), ("sitemap.xml", sitemap)):
+        (OUTPUT / name).write_text(content, encoding="utf-8", newline="\n")
+    fingerprint = hashlib.sha256()
+    for file in sorted(OUTPUT.rglob("*")):
+        if file.is_file() and file.name != "build-id.txt":
+            fingerprint.update(file.relative_to(OUTPUT).as_posix().encode())
+            fingerprint.update(hashlib.sha256(file.read_bytes()).digest())
+    (OUTPUT / "build-id.txt").write_text(fingerprint.hexdigest() + "\n", encoding="ascii")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--verify-download", action="store_true", help="Check public JAR size and digest")
+    args = parser.parse_args()
+    active, previous = select(*fetch())
+    if args.verify_download:
+        verify_download(active)
+    build(active, previous)
+    print(f"Evolution 2 UA {active.version} / FTB Evolution 2 {active.pack} / "
+          f"{active.size} bytes / {active.digest} / {len(previous)} older releases")

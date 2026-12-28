@@ -1,0 +1,89 @@
+name: Evolution 2 UA Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'docs/assets/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/workflows/pages.yml'
+  release:
+    types: [published, released, edited, deleted, unpublished]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [refresh-pages]
+  schedule:
+    # Also covers late asset uploads and releases created with GITHUB_TOKEN.
+    - cron: '27 */4 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evolution-pages-${{ github.event_name == 'release' && 'trigger' || 'site' }}
+  cancel-in-progress: false
+
+jobs:
+  # The Pages environment accepts main only. Release events run on a tag.
+  refresh:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - name: Request a build from main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+
+  build:
+    if: github.event_name != 'release' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      publish: ${{ steps.changes.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Check release selection and rendering
+        run: python3 -m unittest discover -s site -v
+      - name: Build and verify the anonymous download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: python3 site/build.py --verify-download
+      - id: changes
+        name: Skip scheduled deployment if the site is unchanged
+        run: |
+          publish=true
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            url=https://chmuk1ch.github.io/FTB-Evolution-2-UA/build-id.txt
+            if curl -fsS --max-time 20 "$url" | cmp -s - site/_site/build-id.txt; then
+              publish=false
+            fi
+          fi
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: steps.changes.outputs.publish == 'true'
+        with:
+          path: site/_site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
