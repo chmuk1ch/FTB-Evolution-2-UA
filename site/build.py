@@ -97,9 +97,9 @@ def render(current, older, verification=""):
     if verification and not re.fullmatch("[A-Za-z0-9_-]{1,256}", verification):
         raise ValueError("Provide only the Google HTML tag content value")
     verify = f'<meta name="google-site-verification" content="{verification}">' if verification else ""
-    description = (f"Завантаж Evolution 2 UA {current.version} для FTB Evolution 2 {current.pack} "
-                   f"на Minecraft Java {current.minecraft}. Український переклад квестів, книг і меню. "
-                   "Інструкції для лаунчерів і скріншоти з гри.")
+    description = (f"Українізатор FTB Evolution 2 {current.pack} для Minecraft Java {current.minecraft}. "
+                   f"Завантаж Evolution 2 UA {current.version} з перекладом квестів, книг і меню. "
+                   "Інструкція та скріншоти з гри.")
     schema = {
         "@context": "https://schema.org", "@type": "SoftwareApplication",
         "name": "Evolution 2 UA", "alternateName": "FTB Evolution 2 Ukrainian translation",

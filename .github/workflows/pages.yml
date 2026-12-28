@@ -20,6 +20,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SITE_URL: https://chmuk1ch.github.io/FTB-Evolution-2-UA/
+
 concurrency:
   group: evolution-pages-${{ github.event_name == 'release' && 'trigger' || 'site' }}
   cancel-in-progress: false
@@ -44,6 +47,7 @@ jobs:
     timeout-minutes: 8
     outputs:
       publish: ${{ steps.changes.outputs.publish }}
+      changed_build: ${{ steps.indexnow.outputs.changed_build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,12 +65,30 @@ jobs:
         run: |
           publish=true
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            url=https://chmuk1ch.github.io/FTB-Evolution-2-UA/build-id.txt
+            url="${SITE_URL}build-id.txt"
             if curl -fsS --max-time 20 "$url" | cmp -s - site/_site/build-id.txt; then
               publish=false
             fi
           fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
+      - id: indexnow
+        name: Prepare IndexNow verification for the project directory
+        if: steps.changes.outputs.publish == 'true'
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          if [[ -z "$INDEXNOW_KEY" ]]; then exit 0; fi
+          if [[ ! "$INDEXNOW_KEY" =~ ^[a-f0-9]{32}$ ]]; then
+            echo "::warning::Invalid IndexNow verification key. Skipping notification."
+            exit 0
+          fi
+          printf '%s' "$INDEXNOW_KEY" > "site/_site/$INDEXNOW_KEY.txt"
+          previous="$RUNNER_TEMP/previous.html"
+          if ! curl -fsS --max-time 20 "$SITE_URL" -o "$previous"; then
+            echo "::warning::Cannot compare the previous homepage. Skipping notification."
+          elif ! cmp -s "$previous" site/_site/index.html; then
+            echo "changed_build=$(cat site/_site/build-id.txt)" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: steps.changes.outputs.publish == 'true'
         with:
@@ -87,3 +109,28 @@ jobs:
       - name: Publish GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Notify IndexNow after the changed homepage is live
+        if: needs.build.outputs.changed_build != ''
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          EXPECTED_BUILD: ${{ needs.build.outputs.changed_build }}
+        run: |
+          location="$SITE_URL$INDEXNOW_KEY.txt"
+          for attempt in {1..10}; do
+            if [[ "$(curl -fs --max-time 8 "${SITE_URL}build-id.txt")" == "$EXPECTED_BUILD" ]] &&
+               [[ "$(curl -fs --max-time 8 "$location")" == "$INDEXNOW_KEY" ]]; then
+              status=$(curl -sS --max-time 30 -o /dev/null -w '%{http_code}' \
+                --get https://api.indexnow.org/indexnow --data-urlencode "url=$SITE_URL" \
+                --data-urlencode "key=$INDEXNOW_KEY" --data-urlencode "keyLocation=$location")
+              case "$status" in
+                200) echo "IndexNow HTTP 200. Received $SITE_URL" ;;
+                202) echo "IndexNow HTTP 202. Received $SITE_URL pending key verification." ;;
+                *) echo "::warning::IndexNow HTTP $status"; exit 1 ;;
+              esac
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::warning::Could not verify the deployment and key. No URL submitted."
+          exit 1

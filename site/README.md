@@ -28,6 +28,12 @@ python -m http.server --bind 127.0.0.1 --directory site/_site 8000
 
 Якщо новий процес колись створюватиме випуски через `GITHUB_TOKEN`, GitHub може [не запустити інший workflow від події release](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow). Наприкінці такого процесу можна викликати `gh workflow run pages.yml --ref main --repo chmuk1ch/FTB-Evolution-2-UA` з правом `actions: write`. Резервна перевірка кожні чотири години підхопить зміни, зокрема пізніше доданий JAR. За незмінного вмісту вона пропустить розгортання. Ручний запуск доступний у вкладці Actions.
 
+## Як пошуковики отримують оновлення
+
+Якщо змінився HTML головної сторінки, після публікації Pages перевіряє доступність нової збірки й файла підтвердження. Тоді workflow один раз надсилає канонічну адресу в [IndexNow](https://www.indexnow.org/documentation). Bing та інші учасники отримують сповіщення. HTTP 200 означає, що адресу отримано, а за HTTP 202 ще триває перевірка ключа. Остаточне рішення про індексацію ухвалює пошуковик. Результат видно в кроці `Notify IndexNow`. Збій сповіщення не зупиняє публікацію.
+
+Для цього в Actions налаштовано секрет `INDEXNOW_KEY` із 32 випадкових шістнадцяткових символів у нижньому регістрі. Під час публікації workflow додає відкритий файл підтвердження лише в каталог проєкту. Після заміни ключа запусти Pages вручну. Без ключа сповіщення вимкнено.
+
 Для [підтвердження Google Search Console](https://support.google.com/webmasters/answer/9008080?hl=uk) додай ресурс із префіксом URL сайту. Обери HTML-тег. У Settings → Secrets and variables → Actions → Variables додай змінну репозиторію `GOOGLE_SITE_VERIFICATION` зі значенням атрибута `content`. Запусти Pages з `main` і натисни «Підтвердити». Залиш змінну для наступних перевірок. Додай [sitemap.xml](https://chmuk1ch.github.io/FTB-Evolution-2-UA/sitemap.xml). Правила robots.txt діють у [корені домену](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt). Проєкт Pages займає лише підкаталог.
 
 ## Ресурси

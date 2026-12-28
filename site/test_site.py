@@ -134,6 +134,10 @@ class HTML(unittest.TestCase):
         data = json.loads(re.search('application/ld\\+json">(.*?)</script>', html, re.S)[1])
         self.assertEqual(data["downloadUrl"], current.jar)
         self.assertEqual(data["softwareVersion"], current.version)
+        self.assertIn(f"Українізатор FTB Evolution 2 {current.pack}", data["description"])
+        self.assertIn(f"Evolution 2 UA {current.version}", data["description"])
+        self.assertIn(f'<meta name="description" content="{data["description"]}">', html)
+        self.assertIn('name="robots" content="index,follow,max-image-preview:large"', html)
 
     def test_gallery_links_and_cache_keys(self):
         html = build.render(releases.parse(fixture()), [])
