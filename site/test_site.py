@@ -134,9 +134,18 @@ class HTML(unittest.TestCase):
         data = json.loads(re.search('application/ld\\+json">(.*?)</script>', html, re.S)[1])
         self.assertEqual(data["downloadUrl"], current.jar)
         self.assertEqual(data["softwareVersion"], current.version)
+
+    def test_gallery_links_and_cache_keys(self):
+        html = build.render(releases.parse(fixture()), [])
         for slug, *_ in build.SCREENS:
-            for suffix in (".webp", "-sm.webp"):
-                self.assertTrue((build.ROOT / "assets/screens" / (slug + suffix)).is_file())
+            prefix = f"assets/screens/{slug}"
+            with self.subTest(slug=slug):
+                self.assertTrue((build.ROOT / f"{prefix}.webp").is_file())
+                self.assertIn(f'href="{prefix}.webp"', html)
+                self.assertIn('data-detail="' + build.asset(prefix + '-detail.webp') + '"', html)
+                self.assertIn('src="' + build.asset(prefix + '-sm.webp') + '"', html)
+        for path in ("gallery.js", "site.css"):
+            self.assertIn(build.asset(path), html)
 
     def test_notes_are_plain_text(self):
         raw = fixture()

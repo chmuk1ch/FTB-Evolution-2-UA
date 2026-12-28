@@ -111,10 +111,9 @@ h2::after { content: ""; height: 1px; flex: 1; background: var(--line); margin-l
   position: relative; display: grid; place-items: center; overflow: hidden; border-radius: 5px;
   aspect-ratio: 1.62; box-shadow: 0 0 0 1px #38424e; transition: box-shadow 180ms;
 }
-.strip img { width: 100%; height: auto; display: block; transform: scale(var(--zoom)); transition: transform 200ms; }
+.strip img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .strip .icon { position: absolute; bottom: 6px; right: 6px; background: #0b101add; color: white; width: 28px; height: 28px; padding: 5px; border-radius: 3px; opacity: 0; transition: opacity 180ms; }
 .strip a:is(:hover,:focus-visible) { box-shadow: 0 0 0 2px var(--blue); }
-.strip a:is(:hover,:focus-visible) img { transform: scale(calc(var(--zoom) * 1.055)); }
 .strip a:is(:hover,:focus-visible) .icon { opacity: 1; }
 
 .columns { margin-block: 36px 46px; row-gap: 28px; font-size: 15.5px; }
@@ -150,16 +149,29 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 .links { gap: 24px; flex-wrap: wrap; }
 
 body:has(dialog[open]) { overflow: hidden; }
-dialog { margin: auto; width: min(94vw,1340px,132vh); max-width: 100%; max-height: 100dvh; color: var(--ink); background: #151c25; border: 1px solid #36414e; border-radius: 6px; padding: 0; }
+dialog {
+  --ratio: 1.64;
+  /* Leave room for two 54px control bars and the dialog border. */
+  margin: auto; width: min(94vw,1340px,132vh);
+  max-width: calc((100dvh - 112px) * var(--ratio)); max-height: 100dvh;
+  color: var(--ink); background: #151c25; border: 1px solid #36414e; border-radius: 6px; padding: 0;
+}
 dialog::backdrop { background: #080b10eb; }
 .tools,.controls { display: flex; align-items: center; padding: 5px 8px; gap: 6px; }
 .tools span { margin-left: 8px; margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
-.controls { justify-content: space-between; text-align: center; }
-button { cursor: pointer; background: transparent; color: var(--ink); display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: none; border-radius: 4px; font-size: 22px; transition: background 180ms; }
+.controls { justify-content: space-between; text-align: center; line-height: 1.25; }
+button:not([hidden]) { cursor: pointer; background: transparent; color: var(--ink); display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: none; border-radius: 4px; font-size: 22px; transition: background 180ms; }
 button:hover { background: #303d4b; }
-.frame { touch-action: pan-y pinch-zoom; aspect-ratio: 1.64; overflow: hidden; display: grid; place-items: center; background: #080c11; }
-.frame img { display: block; width: 100%; transform: scale(var(--zoom)); }
-.frame.full img { transform: none; }
+.frame { position: relative; touch-action: pan-y pinch-zoom; aspect-ratio: var(--ratio); background: #080c11; }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame.full img { object-fit: contain; }
+.notice {
+  position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 95%; background: #101419ee; border-radius: 4px;
+  text-align: center; font-size: 14px;
+}
+.notice span:not(:empty) { display: inline-block; padding: 8px 12px; }
+.notice button:not([hidden]) { display: inline-block; width: auto; padding: 0 12px; color: var(--blue); font-size: inherit; }
 
 @media (min-width: 941px) {
   .feature:not(:has(details[open])) .banner { align-self: stretch; object-fit: cover; }
@@ -210,8 +222,6 @@ button:hover { background: #303d4b; }
   .columns { margin-block: 27px 30px; font-size: 15px; }
   .links { gap: 14px; }
   .steps li,.launchers { padding-left: 36px; }
-  .frame { aspect-ratio: 1.1; }
-  .frame:not(.full) img { transform: scale(var(--reading)); }
   #caption { font-size: 15px; }
 }
 @media (max-width: 365px) {
@@ -223,10 +233,8 @@ button:hover { background: #303d4b; }
   .download { font-size: 15.5px; gap: 7px; }
   .facts { font-size: 13px; }
 }
-@media (max-height: 540px) and (orientation: landscape) {
-  dialog { width: min(94vw, (100dvh - 112px) * 1.64); }
-  .frame { aspect-ratio: 1.64; }
-  .frame:not(.full) img { transform: scale(var(--zoom)); }
+@media (max-width: 620px) and (orientation: portrait) {
+  dialog { --ratio: 1.1; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::after,*::before { transition: none !important; }

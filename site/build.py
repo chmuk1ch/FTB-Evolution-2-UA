@@ -18,14 +18,14 @@ OUTPUT = ROOT / "_site"
 REPORT = GITHUB + "/issues/new?template=bug_report.yml"
 TITLE = "FTB Evolution 2 українською — завантажити українізатор | Evolution 2 UA"
 
-# The last column controls the viewport, keeping the full frame available in the viewer.
+# Each entry has a thumbnail, a reading view and the original full frame.
 SCREENS = (
-    ("guide", "Початок пригоди", "Підказка персонажа про портал і стрибок із піраміди", 1.64, 1.93),
-    ("welcome", "Книга завдань", "Вступ до FTB Evolution 2 із завданнями та винагородами", 3.2, 4.8),
-    ("board", "Прогрес команди", "Табло «Очікування команди» у стартовій піраміді", 1.54, 2.25),
-    ("honey", "На запах меду", "Завдання про перлину Енду та подорож у Бджолиний вимір", 3.75, 4.8),
-    ("machine", "Цифрова коптильня", "Панель цифрової коптильні та інвентар гравця", 3.4, 5.25),
-    ("nautec", "Ласкаво просимо до NauTec", "Сторінка про підводні руїни NauTec і водний каталізатор", 3.85, 4.8),
+    ("guide", "Початок пригоди", "Підказка персонажа про портал і стрибок із піраміди"),
+    ("welcome", "Книга завдань", "Вступ до FTB Evolution 2 із завданнями та винагородами"),
+    ("board", "Прогрес команди", "Табло «Очікування команди» у стартовій піраміді"),
+    ("honey", "На запах меду", "Завдання про перлину Енду та подорож у Бджолиний вимір"),
+    ("machine", "Цифрова коптильня", "Панель цифрової коптильні та інвентар гравця"),
+    ("nautec", "Ласкаво просимо до NauTec", "Сторінка про підводні руїни NauTec і водний каталізатор"),
 )
 
 
@@ -33,14 +33,27 @@ def icon(name):
     return f'<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{name}"></use></svg>'
 
 
-def gallery():
-    return "\n".join(
-        f'<a href="assets/screens/{slug}.webp" data-caption="{escape(caption)}" '
-        f'style="--zoom:{zoom}" data-reading="{reading}" aria-label="Збільшити знімок «{escape(caption)}»">'
-        f'<img src="assets/screens/{slug}-sm.webp" alt="{escape(alt)}" '
-        f'width="2560" height="1369" fetchpriority="low" loading="lazy" decoding="async">'
+def asset_bytes(path):
+    """Use the same bytes for URLs and published files on Windows and Linux."""
+    data = path.read_bytes()
+    return data.replace(b"\r\n", b"\n") if path.suffix in {".js", ".css", ".svg", ".txt"} else data
+
+
+def asset(path):
+    digest = hashlib.sha256(asset_bytes(ROOT / path)).hexdigest()
+    return f"{path}?v={digest[:12]}"
+
+
+def thumbnail(slug, caption, alt):
+    prefix = f"assets/screens/{slug}"
+    detail = asset(prefix + "-detail.webp")
+    small = asset(prefix + "-sm.webp")
+    return (
+        f'<a href="{prefix}.webp" data-caption="{escape(caption)}" data-detail="{detail}" '
+        f'aria-label="Збільшити знімок «{escape(caption)}»" aria-haspopup="dialog">'
+        f'<img src="{small}" alt="{escape(alt)}" '
+        f'width="448" height="280" fetchpriority="low" loading="lazy" decoding="async">'
         f'{icon("screen-full")}</a>'
-        for slug, caption, alt, zoom, reading in SCREENS
     )
 
 
@@ -104,12 +117,14 @@ def render(current, older, verification=""):
         changes = f'<li><a href="{current.page}">Опис випуску на GitHub</a></li>'
     return Template((ROOT / "index.html").read_text(encoding="utf-8")).substitute(
         canonical=URL, title=TITLE, description=description, verification=verify,
+        stylesheet=asset("site.css"), gallery_js=asset("gallery.js"),
         structured=json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
         github=GITHUB, report=REPORT, guide=GITHUB + "/blob/main/docs/INSTALL_UK.md",
         release=current.page, version=current.version, pack=current.pack, minecraft=current.minecraft,
         loader=current.loader, jar=current.jar, size=f"{current.size / 1_000_000:.2f}".replace(".", ","),
         date=current.date, updated=f"{current.published:%d.%m.%Y}", downloads=downloads(current, older),
-        changes=changes, history=history(older), screenshots=gallery(),
+        changes=changes, history=history(older),
+        screenshots="\n".join(thumbnail(*shot) for shot in SCREENS),
     )
 
 
@@ -126,11 +141,8 @@ def verify_download(current):
 
 
 def copy_static(source, target):
-    # Produce identical assets and build IDs from Windows and Linux checkouts.
-    if Path(source).suffix in {".js", ".css", ".svg", ".txt"}:
-        Path(target).write_bytes(Path(source).read_bytes().replace(b"\r\n", b"\n"))
-        return target
-    return shutil.copyfile(source, target)
+    Path(target).write_bytes(asset_bytes(Path(source)))
+    return target
 
 
 def build(current, older):

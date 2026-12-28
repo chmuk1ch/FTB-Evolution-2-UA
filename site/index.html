@@ -28,9 +28,9 @@
   <meta name="twitter:image:alt" content="Гравець, реактор та поле соняшників під написом Evolution 2 UA">
   <link rel="preload" href="assets/fonts/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="$stylesheet">
   <script type="application/ld+json">$structured</script>
-  <script src="gallery.js" defer></script>
+  <script src="$gallery_js" defer></script>
 </head>
 <body>
   <a class="skip" href="#download">До завантаження</a>
@@ -120,10 +120,15 @@
       <button class="zoom" type="button" aria-label="Показати весь кадр"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#screen-normal"></use></svg></button>
       <button class="close" type="button" aria-label="Закрити" autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg></button>
     </div>
-    <div class="frame"><img alt=""></div>
+    <div class="frame">
+      <div class="notice">
+        <span role="status"></span>
+        <button type="button" hidden>Повторити</button>
+      </div>
+    </div>
     <div class="controls">
       <button class="prev" type="button" aria-label="Попередній знімок"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-left"></use></svg></button>
-      <span id="caption" aria-live="polite"></span>
+      <span id="caption" aria-live="polite">Скріншоти з гри</span>
       <button class="next" type="button" aria-label="Наступний знімок"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"></use></svg></button>
     </div>
   </dialog>
