@@ -1,12 +1,12 @@
 # Як встановити українізатор FTB Evolution 2
 
-[Головна](../README.md) · [Випуски](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases) · [Допомога](#якщо-щось-не-працює)
+[Головна](../README.md) · [Випуски](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases) · [Допомога](#якщо-щось-не-працює)
 
 ## Підготуй модпак і файл
 
 1. У лаунчері знайди встановлений **FTB Evolution 2**. Якщо його ще немає, установи модпак через каталог лаунчера або зі сторінки Feed The Beast і запусти один раз. [FTB Evolution 2](https://www.feed-the-beast.com/modpacks/135-ftb-evolution-2).
-2. Знайди **версію модпаку** на плитці або в налаштуваннях профілю. На GitHub відкрий випуск **Evolution 2 UA**, в назві або описі якого вказано цю версію FTB Evolution 2. Звір обидва номери на [головній сторінці](../README.md). Навіть якщо версії Minecraft і NeoForge збігаються, моди в різних випусках збірки можуть відрізнятися.
-3. У випуску розгорни **Assets** і збережи файл `evolution2-ua-…jar`. Залиш його у форматі `.jar`. Посилання **Source code (zip)** та **Source code (tar.gz)** містять архіви репозиторію. Якщо `.jar` у **Assets** ще немає, публічне завантаження цього випуску поки недоступне. [Випуски Evolution 2 UA](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases).
+2. Знайди **версію модпаку** на плитці або в налаштуваннях профілю. Звір сумісність у [таблиці версій](#оновлення-й-видалення). На GitHub відкрий випуск **Evolution 2 UA**, в назві або описі якого вказано цю версію FTB Evolution 2. Звір обидва номери на [головній сторінці](../README.md). Навіть якщо версії Minecraft і NeoForge збігаються, моди в різних випусках збірки можуть відрізнятися.
+3. У випуску розгорни **Assets** і збережи файл `evolution2-ua-…jar`. Залиш його у форматі `.jar`. Посилання **Source code (zip)** та **Source code (tar.gz)** містять архіви репозиторію. Якщо `.jar` у **Assets** ще немає, публічне завантаження цього випуску поки недоступне. [Випуски Evolution 2 UA](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases).
 4. Закрий гру. Якщо українізатор уже був у цьому модпаку, перемісти попередній файл у папку резервної копії **поза** `mods`.
 
 ## Вибери свій лаунчер
@@ -79,12 +79,12 @@
 
 | Версія FTB Evolution 2 | Український переклад |
 | --- | --- |
-| **1.13.2** | [`evolution2-ua-0.3.22.jar`](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/download/v0.3.22/evolution2-ua-0.3.22.jar) |
-| 1.13.1 | [`evolution2-ua-0.3.21.jar`](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/download/v0.3.21/evolution2-ua-0.3.21.jar) |
-| 1.13.0 | [`evolution2-ua-0.3.19.jar`](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/download/v0.3.19/evolution2-ua-0.3.19.jar) |
-| 1.12.0 | [`evolution2-ua-0.3.18.jar`](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/download/v0.3.18/evolution2-ua-0.3.18.jar) |
+| **1.13.2** | [`evolution2-ua-0.3.23.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.23/evolution2-ua-0.3.23.jar) |
+| 1.13.1 | [Архів 0.3.21](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.21). Версії 0.3.20 і 0.3.21 блокують запуск із FTB Library 26.1.2.13. Тимчасово прибери українізатор із `mods`. |
+| 1.13.0 | [`evolution2-ua-0.3.19.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.19/evolution2-ua-0.3.19.jar) |
+| 1.12.0 | [`evolution2-ua-0.3.18.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.18/evolution2-ua-0.3.18.jar) |
 
-[Опис випуску 0.3.22 для 1.13.2](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/tag/v0.3.22) · [Опис випуску 0.3.21 для 1.13.1](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/releases/tag/v0.3.21)
+[Опис випуску 0.3.23 для 1.13.2](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.23)
 
 ### Обмін МЕ-комірок у 1.13.2
 
@@ -96,6 +96,7 @@
 
 | Що бачиш | Що перевірити |
 | --- | --- |
+| NeoForge пише `evolution2_ukrainian requires ftblibrary 26.1.2.12`, а встановлена 26.1.2.13 | Для **1.13.2** закрий гру, прибери стару копію українізатора з `mods` і встанови [0.3.23](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.23). Не знижуй версію FTB Library. Якщо помилка повторюється, звір профіль у лаунчері та перевір, чи не залишився старий JAR під іншою назвою. |
 | **Evolution 2 UA** відсутній у меню **Mods** | Відкрий папку `mods` через той самий профіль, з якого запускаєш гру. Перевір, що файл закінчується на `.jar`, лежить у `mods` і ввімкнений. |
 | Меню або квести англійською | Звір мову **Українська (Україна)** і версії модпаку та українізатора. Якщо лишився конкретний англійський рядок, надішли його в Issues зі знімком екрана. |
 | Гра повідомляє про дубль мода | Закрий гру й прибери попередню копію **Evolution 2 UA** з `mods`. Перевір також файли зі старою назвою `evolution2-ukrainian-…jar`. |
@@ -103,4 +104,4 @@
 | Частина тексту на сервері англійською | Український переклад ставиться на клієнт. Окремі повідомлення надходять із сервера готовим текстом і можуть лишатися англійською. |
 | У мене Bedrock Edition або інший модпак | Цей `.jar` потребує Minecraft Java Edition і конкретного випуску **FTB Evolution 2** з NeoForge. |
 
-[Повідомити про проблему](https://github.com/Lamp1ch-chmuk/FTB-Evolution-2-UA/issues/new?template=bug_report.yml)
+[Повідомити про проблему](https://github.com/chmuk1ch/FTB-Evolution-2-UA/issues/new?template=bug_report.yml)
