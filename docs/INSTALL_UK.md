@@ -79,12 +79,12 @@
 
 | Версія FTB Evolution 2 | Український переклад |
 | --- | --- |
-| **1.13.2** | [`evolution2-ua-0.3.23.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.23/evolution2-ua-0.3.23.jar) |
+| **1.13.2** | [`evolution2-ua-0.3.24.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.24/evolution2-ua-0.3.24.jar) |
 | 1.13.1 | [Архів 0.3.21](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.21). Версії 0.3.20 і 0.3.21 блокують запуск із FTB Library 26.1.2.13. Тимчасово прибери українізатор із `mods`. |
 | 1.13.0 | [`evolution2-ua-0.3.19.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.19/evolution2-ua-0.3.19.jar) |
 | 1.12.0 | [`evolution2-ua-0.3.18.jar`](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/download/v0.3.18/evolution2-ua-0.3.18.jar) |
 
-[Опис випуску 0.3.23 для 1.13.2](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.23)
+[Опис випуску 0.3.24 для 1.13.2](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.24)
 
 ### Обмін МЕ-комірок у 1.13.2
 
@@ -96,7 +96,8 @@
 
 | Що бачиш | Що перевірити |
 | --- | --- |
-| NeoForge пише `evolution2_ukrainian requires ftblibrary 26.1.2.12`, а встановлена 26.1.2.13 | Для **1.13.2** закрий гру, прибери стару копію українізатора з `mods` і встанови [0.3.23](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.23). Не знижуй версію FTB Library. Якщо помилка повторюється, звір профіль у лаунчері та перевір, чи не залишився старий JAR під іншою назвою. |
+| Гра закривається під час запуску. У журналі є `NauTec 2`, `AddPackFindersEvent` і `LanguageManager.getSelected()` | Для **1.13.2** заміни старий українізатор на [0.3.24](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.24). Залиш одну копію в `mods`. Не видаляй NauTec. Якщо збій повторюється, додай до повідомлення рядки журналу після `Exception caught during firing event`, вилучивши особисті дані. |
+| NeoForge пише `evolution2_ukrainian requires ftblibrary 26.1.2.12`, а встановлена 26.1.2.13 | Для **1.13.2** закрий гру, прибери стару копію українізатора з `mods` і встанови [0.3.24](https://github.com/chmuk1ch/FTB-Evolution-2-UA/releases/tag/v0.3.24). Не знижуй версію FTB Library. Якщо помилка повторюється, звір профіль у лаунчері та перевір, чи не залишився старий JAR під іншою назвою. |
 | **Evolution 2 UA** відсутній у меню **Mods** | Відкрий папку `mods` через той самий профіль, з якого запускаєш гру. Перевір, що файл закінчується на `.jar`, лежить у `mods` і ввімкнений. |
 | Меню або квести англійською | Звір мову **Українська (Україна)** і версії модпаку та українізатора. Якщо лишився конкретний англійський рядок, надішли його в Issues зі знімком екрана. |
 | Гра повідомляє про дубль мода | Закрий гру й прибери попередню копію **Evolution 2 UA** з `mods`. Перевір також файли зі старою назвою `evolution2-ukrainian-…jar`. |
