@@ -149,10 +149,17 @@ def request(host, path, body=None, content_type="application/json"):
 
 
 def version_ids(names):
+    # The same version string also occurs in the plugin and Bedrock catalogues.
+    groups = {t["id"]: t["slug"] for t in request(CF_HOST, "/api/game/version-types")}
     catalogue = request(CF_HOST, "/api/game/versions")
     ids = []
     for name in names:
         rows = [v for v in catalogue if v["name"].casefold() == name.casefold()]
+        if re.fullmatch(releases.VERSION, name):
+            series = "minecraft-" + name.rsplit(".", 1)[0].replace(".", "-")
+            rows = [v for v in rows if groups.get(v["gameVersionTypeID"]) == series]
+        if name == "NeoForge":
+            rows = [v for v in rows if groups.get(v["gameVersionTypeID"]) == "modloader"]
         require(len(rows) == 1 and type(rows[0]["id"]) is int and rows[0]["id"] > 0,
                 f"Missing or ambiguous CurseForge version: {name}")
         ids.append(rows[0]["id"])

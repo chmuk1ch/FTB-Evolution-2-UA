@@ -23,7 +23,10 @@ RAW = dict(id=12, tag_name="v1.2.3", target_commitish=SHA)
 REC = {**RAW, "draft": False, "prerelease": False}
 EVENT = dict(action="published", release=REC)
 NAMES = ["26.1.2", "NeoForge", "Client", "Java 25"]
-CATALOGUE = [dict(name=name, id=i) for i, name in enumerate(NAMES, 1)]
+GROUPS = [dict(id=10, slug="minecraft-26-1"), dict(id=20, slug="modloader"),
+          dict(id=30, slug="environment"), dict(id=40, slug="java"),
+          dict(id=50, slug="addons"), dict(id=60, slug="minecraft-26-snapshots")]
+CATALOGUE = [dict(name=name, id=i, gameVersionTypeID=i * 10) for i, name in enumerate(NAMES, 1)]
 
 
 def fixture(mod="evolution2_ukrainian", version="1.2.3", side="CLIENT", classes=(69,)):
@@ -84,8 +87,15 @@ class Guards(unittest.TestCase):
 
     def test_version_ids_must_be_unique(self):
         for rows in (CATALOGUE[1:], CATALOGUE * 2, [dict(v, id=1) for v in CATALOGUE]):
-            with patch.object(p, "request", return_value=rows):
+            with patch.object(p, "request", side_effect=[GROUPS, rows]):
                 self.assertRaises(p.ValidationError, p.version_ids, NAMES)
+
+    def test_minecraft_java_release_series_only(self):
+        others = [dict(name="26.1.2", id=i, gameVersionTypeID=i) for i in (50, 60, 70)]
+        with patch.object(p, "request", side_effect=[GROUPS, others + CATALOGUE]):
+            self.assertEqual(p.version_ids(NAMES), [1, 2, 3, 4])
+        with patch.object(p, "request", side_effect=[GROUPS, others + CATALOGUE[1:]]):
+            self.assertRaises(p.ValidationError, p.version_ids, NAMES)
 
     def test_api_credentials_stay_on_their_own_host(self):
         with patch.dict(os.environ, GH_TOKEN="github", CURSEFORGE_API_TOKEN="curseforge"), \
@@ -129,9 +139,9 @@ class Pipeline(unittest.TestCase):
             self.states.append(json.loads(body))
             return self.states[-1]
         self.assertEqual(host, p.CF_HOST)
-        if path == "/api/game/versions":
+        if path in ("/api/game/versions", "/api/game/version-types"):
             self.assertIsNone(body)
-            return CATALOGUE
+            return CATALOGUE if path == "/api/game/versions" else GROUPS
         self.assertEqual(path, "/api/projects/1915970/upload-file")
         self.files.append((content_type, body))
         if isinstance(self.answer, Exception):
@@ -146,7 +156,8 @@ class Pipeline(unittest.TestCase):
         for mode in ("preview", "check"):
             self.run_mode(mode, GITHUB_EVENT_NAME="workflow_dispatch")
         self.assertRaises(p.ValidationError, self.run_mode, GITHUB_EVENT_NAME="workflow_dispatch")
-        self.requests.assert_called_once_with(p.CF_HOST, "/api/game/versions")
+        self.assertEqual(self.requests.call_count, 2)
+        self.requests.assert_called_with(p.CF_HOST, "/api/game/versions")
 
     def test_digest_handoff(self):
         self.run_mode("preview")
