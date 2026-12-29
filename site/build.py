@@ -18,6 +18,7 @@ ASSETS = ROOT.parent / "docs" / "assets"
 OUTPUT = ROOT / "_site"
 HOME = urljoin(URL, "/")
 REPORT = GITHUB + "/issues/new?template=bug_report.yml"
+GUIDE = GITHUB + "/blob/main/docs/INSTALL_UK.md"
 TITLE = "FTB Evolution 2 українською — завантажити українізатор | Evolution 2 UA"
 
 # Each entry has a thumbnail, a reading view and the original full frame.
@@ -78,7 +79,8 @@ def downloads(current, older):
     if not rows:
         return ""
     return ('<details class="versions"><summary>Інші версії ' + icon("chevron-down")
-            + '</summary><ul>' + "".join(rows) + '</ul></details>')
+            + '</summary><ul>' + "".join(rows) + '</ul>'
+            + f'<a href="{GUIDE}#оновлення-й-видалення">Сумісність версій {icon("arrow-up-right")}</a></details>')
 
 
 def history(older):
@@ -124,7 +126,7 @@ def render(current, older, verification=""):
         home=HOME, canonical=URL, title=TITLE, description=description, verification=verify,
         stylesheet=asset("site.css"), gallery_js=asset("gallery.js"),
         structured=json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
-        github=GITHUB, report=REPORT, guide=GITHUB + "/blob/main/docs/INSTALL_UK.md",
+        github=GITHUB, report=REPORT, guide=GUIDE,
         release=current.page, version=current.version, pack=current.pack, minecraft=current.minecraft,
         loader=current.loader, jar=current.jar, size=f"{current.size / 1_000_000:.2f}".replace(".", ","),
         date=current.date, updated=f"{current.published:%d.%m.%Y}", downloads=downloads(current, older),

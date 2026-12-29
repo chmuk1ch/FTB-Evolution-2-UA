@@ -38,7 +38,7 @@ python -m http.server --bind 127.0.0.1 --directory site/_site 8000
 
 ## Назва й значок у пошуку
 
-[Коренева сторінка](https://chmuk1ch.github.io/) має власний [репозиторій GitHub Pages](https://github.com/chmuk1ch/chmuk1ch.github.io). Вона містить назву `WebSite`, значки PNG та ICO, `robots.txt` і карту обох сторінок. Канонічна адреса завантаження залишається в каталозі `/FTB-Evolution-2-UA/`. Відповідь про сумісність на ній отримує версії з того самого випуску, що й кнопка завантаження.
+[Коренева сторінка](https://chmuk1ch.github.io/) має власний [репозиторій GitHub Pages](https://github.com/chmuk1ch/chmuk1ch.github.io). Вона містить назву `WebSite`, значки PNG та ICO, `robots.txt` і карту обох сторінок. Канонічна адреса завантаження залишається в каталозі `/FTB-Evolution-2-UA/`. Версії над кнопкою завантаження й дата в розділі «Що нового» походять із того самого випуску, що й файл.
 
 Обидві сторінки посилаються на ті самі файли значків у корені. Якщо змінюєш `assets/sunflower.svg`, онови там і растрові копії. Коренева сторінка використовує з цього проєкту файли `assets/screens/guide-detail.webp`, `assets/fonts/`, `assets/treeline.svg`, `social-preview.jpg` і посилання на `#install`, `#screens`, `#news`. Збережи ці адреси під час оновлень.
 

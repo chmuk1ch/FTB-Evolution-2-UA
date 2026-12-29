@@ -139,7 +139,7 @@ class HTML(unittest.TestCase):
         self.assertIn(f'<meta name="description" content="{data["description"]}">', html)
         self.assertIn('name="robots" content="index,follow,max-image-preview:large"', html)
 
-    def test_host_identity_and_versioned_answers(self):
+    def test_host_identity(self):
         current = releases.parse(fixture())
         html = build.render(current, [])
         self.assertEqual(build.HOME, "https://chmuk1ch.github.io/")
@@ -149,13 +149,21 @@ class HTML(unittest.TestCase):
         schema = json.loads(re.search(r'application/ld\+json">(.*?)</script>', html, re.S)[1])
         self.assertEqual(schema["@id"], releases.URL + "#app")
         self.assertEqual(schema["mainEntityOfPage"]["isPartOf"]["@id"], build.HOME + "#website")
-        faq = html.split('id="questions"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(faq.count("<summary>"), 4)
-        self.assertRegex(faq, r"<summary>[^<]*«FTB 2»[^<]*</summary>")
-        self.assertIn(f"FTB Evolution 2 {current.pack}", faq)
-        self.assertIn(f'href="#download">Evolution 2 UA {current.version}</a>', faq)
-        self.assertIn(f"Minecraft Java Edition {current.minecraft} та NeoForge {current.loader}", faq)
-        self.assertIn('href="#screens"', faq)
+
+    def test_compatibility_at_download_and_date_in_news(self):
+        current = releases.parse(fixture())
+        html = build.render(current, [releases.parse(fixture(7))])
+        facts = html.split('<dl class="facts">', 1)[1].split("</dl>", 1)[0]
+        self.assertIn(f"FTB Evolution 2 <strong>{current.pack}</strong>", facts)
+        self.assertIn(f"Java Edition {current.minecraft}", facts)
+        self.assertIn(f"<dt>NeoForge</dt><dd>{current.loader}</dd>", facts)
+        self.assertIn(f"Evolution 2 UA {current.version}", facts)
+        versions = html.split('<details class="versions">', 1)[1].split("</details>", 1)[0]
+        self.assertIn(f'href="{build.GUIDE}#оновлення-й-видалення"', versions)
+        news = html.split('<div class="byline">', 1)[1].split("</div>", 1)[0]
+        self.assertIn(f'href="{current.page}"', news)
+        self.assertIn(f'<time datetime="{current.date}">{current.published:%d.%m.%Y}</time>', news)
+        self.assertNotIn('id="questions"', html)
 
     def test_gallery_links_and_cache_keys(self):
         html = build.render(releases.parse(fixture()), [])
