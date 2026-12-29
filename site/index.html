@@ -9,7 +9,10 @@
   <meta name="robots" content="index,follow,max-image-preview:large">
   $verification
   <link rel="canonical" href="$canonical">
-  <link rel="icon" href="assets/sunflower.svg" type="image/svg+xml">
+  <link rel="icon" href="${home}favicon.ico" sizes="16x16 32x32 48x48 64x64 96x96">
+  <link rel="icon" href="${home}sunflower-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="${home}sunflower-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="${home}sunflower-192.png">
   <link rel="sitemap" href="sitemap.xml" type="application/xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Evolution 2 UA">
@@ -45,7 +48,7 @@
   </header>
 
   <main class="wrap">
-    <section class="feature" aria-labelledby="name">
+    <section class="feature" id="app" aria-labelledby="name">
       <img class="banner" src="evolution-2-ua-banner.webp" width="1024" height="576" fetchpriority="high"
            srcset="assets/banner-720.webp 720w, evolution-2-ua-banner.webp 1024w"
            sizes="(max-width: 620px) calc(100vw - 28px), (max-width: 940px) min(730px, 100vw - 40px),
@@ -53,7 +56,7 @@
            alt="Evolution 2 UA. Гравець у вишиванці біля реактора на соняшниковому полі">
       <div class="panel">
         <h1 id="name">FTB Evolution 2 <span>українською</span></h1>
-        <p>Переклад квестів, книг, меню, підказок і назв предметів для Minecraft Java Edition.</p>
+        <p>Безплатний переклад квестів, книг, меню, підказок і назв предметів для Minecraft Java.</p>
         <dl class="facts">
           <div><dt>Версія модпаку</dt><dd>FTB Evolution 2 <strong>$pack</strong></dd></div>
           <div><dt>Minecraft</dt><dd>Java Edition $minecraft</dd></div>
@@ -106,12 +109,31 @@
         $history
       </section>
     </div>
+    <section class="faq" aria-labelledby="questions">
+      <h2 id="questions">Поширені запитання</h2>
+      <details>
+        <summary>Чому квести англійською, хоча в Minecraft вибрано українську?</summary>
+        <p>Базова гра не містить перекладу квестів модпаку. Для них встанови Evolution 2 UA — неофіційний український переклад FTB Evolution 2. На <a href="#screens">знімках із гри</a> видно підказку в стартовій піраміді, квест «На запах меду» й меню цифрової коптильні.</p>
+      </details>
+      <details>
+        <summary>Який файл завантажити для FTB Evolution 2 $pack?</summary>
+        <p>Для FTB Evolution 2 $pack завантаж <a href="#download">Evolution 2 UA $version</a>. Цей випуск розрахований на Minecraft Java Edition $minecraft та NeoForge $loader. Для іншої версії модпаку звір сумісність у <a href="$guide#оновлення-й-видалення">таблиці версій</a>.</p>
+      </details>
+      <details>
+        <summary>Чи треба встановлювати українізатор на сервер?</summary>
+        <p>Ні. Кожен гравець встановлює JAR у папку <code>mods</code> свого модпаку й вибирає українську мову в грі. Повідомлення, які сервер надсилає готовим текстом, можуть залишитися мовою оригіналу.</p>
+      </details>
+      <details>
+        <summary>Як оновити переклад разом із модпаком?</summary>
+        <p>Закрий гру й перенеси старий JAR українізатора за межі <code>mods</code>. Звір номер модпаку в лаунчері з номером на сторінці випуску й додай сумісний файл у <code>mods</code>. Якщо перекладу для цієї версії ще немає, залиш старий файл поза <code>mods</code> до виходу оновлення.</p>
+      </details>
+    </section>
   </main>
 
   <footer>
     <div class="wrap">
       <p>Evolution 2 UA — неофіційний українізатор FTB Evolution 2.<br>Проєкт не пов’язаний із Feed The Beast (ФТБ), Mojang Studios чи Microsoft.</p>
-      <div class="links"><a href="$github">GitHub</a><a href="$report">Повідомити про помилку</a></div>
+      <div class="links"><a href="$home">Про проєкт</a><a href="$github">GitHub</a><a href="$report">Повідомити про помилку</a></div>
     </div>
   </footer>
 

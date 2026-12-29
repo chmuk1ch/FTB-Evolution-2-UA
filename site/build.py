@@ -8,6 +8,7 @@ import shutil
 from html import escape
 from pathlib import Path
 from string import Template
+from urllib.parse import urljoin
 from urllib.request import urlopen
 
 from releases import GITHUB, URL, fetch, select
@@ -15,6 +16,7 @@ from releases import GITHUB, URL, fetch, select
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT.parent / "docs" / "assets"
 OUTPUT = ROOT / "_site"
+HOME = urljoin(URL, "/")
 REPORT = GITHUB + "/issues/new?template=bug_report.yml"
 TITLE = "FTB Evolution 2 українською — завантажити українізатор | Evolution 2 UA"
 
@@ -101,7 +103,10 @@ def render(current, older, verification=""):
                    f"Завантаж Evolution 2 UA {current.version} з перекладом квестів, книг і меню. "
                    "Інструкція та скріншоти з гри.")
     schema = {
-        "@context": "https://schema.org", "@type": "SoftwareApplication",
+        "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": URL + "#app",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": URL,
+                             "isPartOf": {"@id": HOME + "#website"}},
+        "isAccessibleForFree": True,
         "name": "Evolution 2 UA", "alternateName": "FTB Evolution 2 Ukrainian translation",
         "url": URL, "image": URL + "social-preview.jpg", "description": description,
         "softwareVersion": current.version, "applicationCategory": "GameApplication",
@@ -116,7 +121,7 @@ def render(current, older, verification=""):
     if not changes:
         changes = f'<li><a href="{current.page}">Опис випуску на GitHub</a></li>'
     return Template((ROOT / "index.html").read_text(encoding="utf-8")).substitute(
-        canonical=URL, title=TITLE, description=description, verification=verify,
+        home=HOME, canonical=URL, title=TITLE, description=description, verification=verify,
         stylesheet=asset("site.css"), gallery_js=asset("gallery.js"),
         structured=json.dumps(schema, ensure_ascii=False, indent=2).replace("<", "\\u003c"),
         github=GITHUB, report=REPORT, guide=GITHUB + "/blob/main/docs/INSTALL_UK.md",

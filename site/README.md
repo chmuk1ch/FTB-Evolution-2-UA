@@ -36,6 +36,12 @@ python -m http.server --bind 127.0.0.1 --directory site/_site 8000
 
 Для [підтвердження Google Search Console](https://support.google.com/webmasters/answer/9008080?hl=uk) додай ресурс із префіксом URL сайту. Обери HTML-тег. У Settings → Secrets and variables → Actions → Variables додай змінну репозиторію `GOOGLE_SITE_VERIFICATION` зі значенням атрибута `content`. Запусти Pages з `main` і натисни «Підтвердити». Залиш змінну для наступних перевірок. Додай [sitemap.xml](https://chmuk1ch.github.io/FTB-Evolution-2-UA/sitemap.xml). Правила robots.txt діють у [корені домену](https://developers.google.com/search/docs/crawling-indexing/robots/create-robots-txt). Проєкт Pages займає лише підкаталог.
 
+## Назва й значок у пошуку
+
+[Коренева сторінка](https://chmuk1ch.github.io/) має власний [репозиторій GitHub Pages](https://github.com/chmuk1ch/chmuk1ch.github.io). Вона містить назву `WebSite`, значки PNG та ICO, `robots.txt` і карту обох сторінок. Канонічна адреса завантаження залишається в каталозі `/FTB-Evolution-2-UA/`. Відповідь про сумісність на ній отримує версії з того самого випуску, що й кнопка завантаження.
+
+Обидві сторінки посилаються на ті самі файли значків у корені. Якщо змінюєш `assets/sunflower.svg`, онови там і растрові копії. Коренева сторінка використовує з цього проєкту файли `assets/screens/guide-detail.webp`, `assets/fonts/`, `assets/treeline.svg`, `social-preview.jpg` і посилання на `#install`, `#screens`, `#news`. Збережи ці адреси під час оновлень.
+
 ## Ресурси
 
 Банер і зображення для соцмереж походять із [docs/assets](../docs/assets/). Якщо зміниш банер, онови також його мобільну копію `assets/banner-720.webp` розміром 720 × 405. Галерея показує шість знімків гри від автора проєкту.

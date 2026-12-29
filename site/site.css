@@ -144,6 +144,20 @@ b { font-weight: 500; color: var(--ink); }
 .launchers details[open] summary::before { content: "−"; }
 .launchers p { padding: 6px 0 6px 23px; }
 .launchers > a { display: inline-block; margin-top: 10px; }
+.faq { margin-bottom: 42px; font-size: 15.5px; }
+.faq h2 { margin-bottom: 7px; }
+.faq h2::before {
+  content: "?"; display: grid; place-items: center; width: 26px; height: 25px;
+  background: #ffc534; color: #201903; font-size: 18px; font-weight: 700;
+  border-radius: 3px; box-shadow: inset 0 2px #ffe88f, inset 0 -3px #b27a1a;
+}
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { width: 100%; color: var(--ink); padding: 13px 2px; gap: 18px; justify-content: space-between; }
+.faq summary::after { content: "+"; color: var(--blue); font-size: 21px; line-height: 1; }
+.faq details[open] summary::after { content: "−"; }
+.faq summary:hover { color: var(--blue); text-decoration: none; }
+.faq p { max-width: 78ch; padding: 0 2px 18px; }
+.faq p a { text-decoration: underline; }
 footer { color: var(--muted); background: #151a21; border-top: 1px solid var(--line); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 25px; }
 .links { gap: 24px; flex-wrap: wrap; }
@@ -220,6 +234,7 @@ button:hover { background: #303d4b; }
   h2 { font-size: 20px; margin-bottom: 13px; gap: 9px; }
   .strip { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
   .columns { margin-block: 27px 30px; font-size: 15px; }
+  .faq { margin-bottom: 28px; font-size: 15px; }
   .links { gap: 14px; }
   .steps li,.launchers { padding-left: 36px; }
   #caption { font-size: 15px; }

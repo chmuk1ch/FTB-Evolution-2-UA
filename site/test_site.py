@@ -139,6 +139,23 @@ class HTML(unittest.TestCase):
         self.assertIn(f'<meta name="description" content="{data["description"]}">', html)
         self.assertIn('name="robots" content="index,follow,max-image-preview:large"', html)
 
+    def test_host_identity_and_versioned_answers(self):
+        current = releases.parse(fixture())
+        html = build.render(current, [])
+        self.assertEqual(build.HOME, "https://chmuk1ch.github.io/")
+        for name in ("favicon.ico", "sunflower-96.png", "sunflower-192.png"):
+            self.assertIn(f'rel="icon" href="{build.HOME}{name}"', html)
+        self.assertIn(f'href="{build.HOME}">Про проєкт</a>', html)
+        schema = json.loads(re.search(r'application/ld\+json">(.*?)</script>', html, re.S)[1])
+        self.assertEqual(schema["@id"], releases.URL + "#app")
+        self.assertEqual(schema["mainEntityOfPage"]["isPartOf"]["@id"], build.HOME + "#website")
+        faq = html.split('id="questions"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(faq.count("<summary>"), 4)
+        self.assertIn(f"FTB Evolution 2 {current.pack}", faq)
+        self.assertIn(f'href="#download">Evolution 2 UA {current.version}</a>', faq)
+        self.assertIn(f"Minecraft Java Edition {current.minecraft} та NeoForge {current.loader}", faq)
+        self.assertIn('href="#screens"', faq)
+
     def test_gallery_links_and_cache_keys(self):
         html = build.render(releases.parse(fixture()), [])
         for slug, *_ in build.SCREENS:
