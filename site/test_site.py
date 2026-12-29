@@ -151,6 +151,7 @@ class HTML(unittest.TestCase):
         self.assertEqual(schema["mainEntityOfPage"]["isPartOf"]["@id"], build.HOME + "#website")
         faq = html.split('id="questions"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(faq.count("<summary>"), 4)
+        self.assertRegex(faq, r"<summary>[^<]*«FTB 2»[^<]*</summary>")
         self.assertIn(f"FTB Evolution 2 {current.pack}", faq)
         self.assertIn(f'href="#download">Evolution 2 UA {current.version}</a>', faq)
         self.assertIn(f"Minecraft Java Edition {current.minecraft} та NeoForge {current.loader}", faq)
